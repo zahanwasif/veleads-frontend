@@ -14,6 +14,7 @@ const pages = [
   { label: 'Results', href: '/#results' },
   { label: 'Pricing', href: '/guaranteed-meetings#pricing' },
   { label: 'Playbooks', href: '/playbooks' },
+  { label: 'Compare tools', href: '/compare' },
   { label: 'FAQ', href: '/#faq' },
 ];
 
