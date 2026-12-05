@@ -1,36 +1,25 @@
 import type { MetadataRoute } from 'next';
+import { OFFER_PATH } from '@/lib/guarantee';
+import { PAGE_UPDATED } from '@/lib/page-updated';
 import { listPlaybooks } from '@/lib/playbooks';
 import { services } from '@/lib/services';
 import { SITE_URL } from '@/lib/site-url';
 
-// Every public page. Playbooks are added automatically from lib/playbooks.ts,
-// using their updated (or published) date so crawlers know when to revisit.
+// Every public page. lastmod is the date the page's content last changed, never the build time,
+// so search engines can trust it. Fixed pages take their dates from lib/page-updated.ts,
+// services from lib/services.ts, and playbooks from their updated (or published) date.
+// priority and changefreq are left out because Google and Bing ignore them.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const playbooks = await listPlaybooks();
-  const latestPlaybook = playbooks.map((p) => p.updated ?? p.published).sort().at(-1);
-  const buildTime = new Date();
+  const playbookDates = playbooks.map((p) => p.updated ?? p.published);
 
   return [
-    { url: SITE_URL, lastModified: buildTime, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/guaranteed-meetings`, lastModified: buildTime, changeFrequency: 'monthly', priority: 0.9 },
-    ...services.map((s) => ({
-      url: `${SITE_URL}/services/${s.slug}`,
-      lastModified: buildTime,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    { url: `${SITE_URL}/privacy`, lastModified: buildTime, changeFrequency: 'yearly', priority: 0.2 },
-    {
-      url: `${SITE_URL}/playbooks`,
-      lastModified: latestPlaybook ? new Date(latestPlaybook) : buildTime,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    ...playbooks.map((p) => ({
-      url: `${SITE_URL}/playbooks/${p.slug}`,
-      lastModified: new Date(p.updated ?? p.published),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    { url: SITE_URL, lastModified: PAGE_UPDATED.home },
+    { url: `${SITE_URL}${OFFER_PATH}`, lastModified: PAGE_UPDATED.guaranteedMeetings },
+    ...services.map((s) => ({ url: `${SITE_URL}/services/${s.slug}`, lastModified: s.updated })),
+    { url: `${SITE_URL}/privacy`, lastModified: PAGE_UPDATED.privacy },
+    // The index changes whenever a playbook is added or updated.
+    { url: `${SITE_URL}/playbooks`, lastModified: playbookDates.sort().at(-1) },
+    ...playbooks.map((p) => ({ url: `${SITE_URL}/playbooks/${p.slug}`, lastModified: p.updated ?? p.published })),
   ];
 }

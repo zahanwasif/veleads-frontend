@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { PageShell } from '@/components/PageShell';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { GridBackdrop } from '@/components/ui/GridBackdrop';
+import { PAGE_UPDATED } from '@/lib/page-updated';
 
 // Not legal advice: have a lawyer review it, and update COMPANY once Veleads is registered.
 // Veleads isn't a registered company yet, so the people running it are responsible for the data.
@@ -13,7 +14,12 @@ const COMPANY = {
   country: 'the United States',
   email: 'privacy@veleads.io',
 };
-const LAST_UPDATED = '5 December 2026';
+const LAST_UPDATED = new Date(PAGE_UPDATED.privacy).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 /** How long we keep leads who never became clients. Confirm before publishing. */
 const LEAD_RETENTION = '24 months after our last contact with you';
 
