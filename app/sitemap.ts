@@ -34,8 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    // Comparisons use the date their facts were last checked; the index follows the newest one.
-    { url: `${SITE_URL}/compare`, lastModified: new Date(comparisons[0].updated), changeFrequency: 'monthly', priority: 0.6 },
+    // Comparisons use the date their facts were last checked. There is no /compare index page.
     ...comparisons.map((c) => ({
       url: `${SITE_URL}/compare/${c.slug}`,
       lastModified: new Date(c.updated),

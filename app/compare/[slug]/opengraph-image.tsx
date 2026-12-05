@@ -17,6 +17,13 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   // Official logos in white on a dark card, 1:1 with the page hero.
   const LogoA = c ? logos[c.a.logo].Logo : null;
   const LogoB = c ? logos[c.b.logo].Logo : null;
+  // Fit each wordmark in a 360×120 box, keeping its own proportions.
+  const fit = (ratio: number) => {
+    const width = Math.min(360, 120 * ratio);
+    return { width: Math.round(width), height: Math.round(width / ratio) };
+  };
+  const sizeA = c ? fit(logos[c.a.logo].ratio) : null;
+  const sizeB = c ? fit(logos[c.b.logo].ratio) : null;
 
   return new ImageResponse(
     (
@@ -49,7 +56,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', width: 420, justifyContent: 'center', color: '#FFFFFF' }}>
-            {LogoA && <LogoA width={380} height={120} fill="#FFFFFF" />}
+            {LogoA && sizeA && <LogoA {...sizeA} fill="#FFFFFF" />}
           </div>
           <div
             style={{
@@ -68,7 +75,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             vs
           </div>
           <div style={{ display: 'flex', width: 420, justifyContent: 'center', color: '#FFFFFF' }}>
-            {LogoB && <LogoB width={380} height={83} fill="#FFFFFF" />}
+            {LogoB && sizeB && <LogoB {...sizeB} fill="#FFFFFF" />}
           </div>
         </div>
 

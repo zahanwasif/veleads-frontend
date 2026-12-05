@@ -3,11 +3,15 @@
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { comparisonLabel, listComparisons } from '@/lib/compare';
 import { MEETINGS_PER_CYCLE } from '@/lib/guarantee';
 import { services } from '@/lib/services';
 import { BookDemoButton } from './BookDemoButton';
 import { Logo } from './Logo';
+import { ToolBadge } from './compare/ToolBadge';
+
+const comparisons = listComparisons();
 
 // Links that point at page sections use "/page#id" so they work from every page.
 const links = [
@@ -21,13 +25,25 @@ const linkCls = (active: boolean) =>
     active ? 'bg-surface-sunken text-text' : 'text-text-secondary hover:bg-surface-sunken hover:text-text'
   }`;
 
-function ServicesMenu({ pathname }: { pathname: string }) {
+/** A header link that opens a panel on hover (mouse) or click (touch and keyboard). */
+function NavDropdown({
+  id,
+  label,
+  active,
+  width,
+  children,
+}: {
+  id: string;
+  label: string;
+  active: boolean;
+  width: string;
+  children: (close: () => void) => ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
   // When hover just opened the menu, the click that follows should keep it open, not toggle it shut.
   const openedByHover = useRef(false);
-  const active = pathname.startsWith('/services');
 
   useEffect(() => {
     if (!open) return;
@@ -67,7 +83,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="services-menu"
+        aria-controls={id}
         onClick={() => {
           if (openedByHover.current) {
             openedByHover.current = false;
@@ -77,7 +93,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
         }}
         className={`${linkCls(active || open)} inline-flex items-center gap-1.5`}
       >
-        Services
+        {label}
         <ChevronDown
           className={`h-4 w-4 transition-transform duration-300 ease-out-soft ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
@@ -85,12 +101,24 @@ function ServicesMenu({ pathname }: { pathname: string }) {
       </button>
 
       <div
-        id="services-menu"
-        className={`absolute left-1/2 top-full w-[420px] -translate-x-1/2 pt-3 transition-[opacity,translate] duration-200 ease-out-soft ${
+        id={id}
+        className={`absolute left-1/2 top-full ${width} -translate-x-1/2 pt-3 transition-[opacity,translate] duration-200 ease-out-soft ${
           open ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0'
         }`}
       >
         <div className="rounded-xl border border-border bg-surface p-2 shadow-[0_24px_48px_rgba(16,18,51,0.14)]">
+          {children(() => setOpen(false))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ServicesMenu({ pathname }: { pathname: string }) {
+  return (
+    <NavDropdown id="services-menu" label="Services" active={pathname.startsWith('/services')} width="w-[420px]">
+      {(close) => (
+        <>
           <ul className="flex flex-col">
             {services.map((s) => {
               const current = pathname === `/services/${s.slug}`;
@@ -99,7 +127,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
                   <Link
                     href={`/services/${s.slug}`}
                     aria-current={current ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
+                    onClick={close}
                     className={`group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-bg ${current ? 'bg-bg' : ''}`}
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-subtle transition-colors group-hover:bg-brand">
@@ -120,7 +148,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
           </ul>
           <Link
             href="/guaranteed-meetings"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="mt-1 flex items-center justify-between rounded-lg bg-inverse-bg px-4 py-3 text-sm text-inverse-text transition-colors hover:bg-inverse-surface"
           >
             <span>
@@ -129,9 +157,52 @@ function ServicesMenu({ pathname }: { pathname: string }) {
             </span>
             <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
           </Link>
-        </div>
-      </div>
-    </div>
+        </>
+      )}
+    </NavDropdown>
+  );
+}
+
+function ComparePair({ c }: { c: (typeof comparisons)[number] }) {
+  return (
+    <span className="flex shrink-0 -space-x-2">
+      <ToolBadge logo={c.a.logo} side="a" size="sm" />
+      <ToolBadge logo={c.b.logo} side="b" size="sm" />
+    </span>
+  );
+}
+
+function CompareMenu({ pathname }: { pathname: string }) {
+  return (
+    <NavDropdown id="compare-menu" label="Compare" active={pathname.startsWith('/compare')} width="w-[340px]">
+      {(close) => (
+        <>
+          <span className="block px-3 pb-1 pt-2 text-[13px] font-medium text-text-muted">Tools comparison</span>
+          <ul className="flex flex-col">
+            {comparisons.map((c) => {
+              const href = `/compare/${c.slug}`;
+              const current = pathname === href;
+              return (
+                <li key={c.slug}>
+                  <Link
+                    href={href}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={close}
+                    className={`flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-bg ${current ? 'bg-bg' : ''}`}
+                  >
+                    <ComparePair c={c} />
+                    <span className="flex flex-col gap-0.5">
+                      <span className="text-sm font-semibold text-text">{comparisonLabel(c)}</span>
+                      <span className="text-sm text-text-muted">{c.category}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </NavDropdown>
   );
 }
 
@@ -171,6 +242,7 @@ export function Navigation() {
               {link.label}
             </Link>
           ))}
+          <CompareMenu pathname={pathname} />
         </nav>
 
         <div className="hidden lg:block">
@@ -228,6 +300,23 @@ export function Navigation() {
                         <span className="font-semibold text-text">{s.title}</span>
                         <span className="text-sm text-text-muted">{s.short}</span>
                       </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="text-[13px] font-medium text-text-muted">Tools comparison</span>
+              <ul className="flex flex-col gap-1">
+                {comparisons.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/compare/${c.slug}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-3 rounded-lg py-2"
+                    >
+                      <ComparePair c={c} />
+                      <span className="font-semibold text-text">{comparisonLabel(c)}</span>
                     </Link>
                   </li>
                 ))}

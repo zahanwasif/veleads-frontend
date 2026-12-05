@@ -19,11 +19,11 @@ export function ToolBadge({
     lg: 'h-16 w-16 rounded-2xl p-3 md:h-20 md:w-20 md:p-3.5',
   };
   const ring = side === 'a' ? 'ring-brand/40' : 'ring-accent/60';
-  const { Mark } = logos[logo];
+  const { Mark, badgeDark } = logos[logo];
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center bg-surface text-text ring-2 ${ring} ${sizes[size]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center ring-2 ${badgeDark ? 'bg-[#0b0b0b] text-white' : 'bg-surface text-text'} ${ring} ${sizes[size]} ${className}`}
     >
       <Mark className="h-full w-full" />
     </span>

@@ -1,11 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { comparisonLabel, listComparisons } from '@/lib/compare';
 import { MEETINGS_PER_CYCLE } from '@/lib/guarantee';
 import { services } from '@/lib/services';
 import { BookDemoButton } from './BookDemoButton';
 import { LogoMark } from './Logo';
 
 const pieces = services.map((s) => ({ title: s.title, desc: s.short, href: `/services/${s.slug}` }));
+
+const comparisons = listComparisons().map((c) => ({ label: comparisonLabel(c), href: `/compare/${c.slug}` }));
 
 const pages = [
   { label: 'Home', href: '/' },
@@ -14,7 +17,6 @@ const pages = [
   { label: 'Results', href: '/#results' },
   { label: 'Pricing', href: '/guaranteed-meetings#pricing' },
   { label: 'Playbooks', href: '/playbooks' },
-  { label: 'Compare tools', href: '/compare' },
   { label: 'FAQ', href: '/#faq' },
 ];
 
@@ -63,7 +65,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="container-page relative grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12 md:py-14">
+        <div className="container-page relative grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12 md:py-14">
           <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
             <span className="heading-4">Inbound and outbound, engineered like software.</span>
             <p className="max-w-[24rem] text-sm">
@@ -84,6 +86,14 @@ export function Footer() {
             {pieces.map((p) => (
               <Link key={p.href} href={p.href} className="w-fit py-1 text-base transition-opacity hover:opacity-70 md:text-lg">
                 {p.title}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Tools comparison" className="flex flex-col gap-3">
+            <span className="text-[13px]">Tools comparison</span>
+            {comparisons.map((p) => (
+              <Link key={p.href} href={p.href} className="w-fit py-1 text-base transition-opacity hover:opacity-70 md:text-lg">
+                {p.label}
               </Link>
             ))}
           </nav>
