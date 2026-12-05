@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { LOGO_DATA, makeLogo } from './logos-extra';
 
 // Official logos of the compared tools, used only to identify them (nominative use).
 // Clay: flat mono logo from Clay's brand kit (clay.com/press). Loopster: logo and icon from loopster.ai.
@@ -105,9 +106,21 @@ export function LoopsterLogo({ id = 'll', ...props }: P & { id?: string }) {
   );
 }
 
-export type LogoId = 'clay' | 'loopster';
+const apollo = makeLogo(LOGO_DATA.apollo as Parameters<typeof makeLogo>[0], 'Apollo');
+const zoominfo = makeLogo(LOGO_DATA.zoominfo as Parameters<typeof makeLogo>[0], 'ZoomInfo');
+const prospeo = makeLogo(LOGO_DATA.prospeo as Parameters<typeof makeLogo>[0], 'Prospeo');
+const freckle = makeLogo(LOGO_DATA.freckle as Parameters<typeof makeLogo>[0], 'Freckle');
 
-export const logos: Record<LogoId, { Logo: (p: P & { id?: string }) => React.ReactElement; Mark: (p: P & { id?: string }) => React.ReactElement }> = {
-  clay: { Logo: ClayLogo, Mark: ClayMark },
-  loopster: { Logo: LoopsterLogo, Mark: LoopsterMark },
+export type LogoId = 'clay' | 'loopster' | 'apollo' | 'zoominfo' | 'prospeo' | 'freckle';
+
+type LogoComp = (p: P & { id?: string }) => React.ReactElement;
+
+/** ratio is the wordmark's width / height, for sizing it where CSS can't (the social image). */
+export const logos: Record<LogoId, { Logo: LogoComp; Mark: LogoComp; badgeDark?: boolean; ratio: number }> = {
+  clay: { Logo: ClayLogo, Mark: ClayMark, ratio: 209 / 66 },
+  loopster: { Logo: LoopsterLogo, Mark: LoopsterMark, ratio: 142 / 31 },
+  apollo,
+  zoominfo,
+  prospeo,
+  freckle,
 };

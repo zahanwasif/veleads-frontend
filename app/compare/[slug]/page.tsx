@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Plus } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +9,7 @@ import { Scoreboard } from '@/components/compare/Scoreboard';
 import { ToolBadge } from '@/components/compare/ToolBadge';
 import { ToolLogo } from '@/components/compare/ToolLogo';
 import { authors } from '@/lib/authors';
-import { comparisons, formatDate, getComparison } from '@/lib/compare';
+import { comparisonLabel, comparisons, formatDate, getComparison, type SignupCta } from '@/lib/compare';
 import { SITE_URL } from '@/lib/site-url';
 
 export const dynamicParams = false;
@@ -46,6 +46,7 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
   const { a, b } = c;
   const author = authors[c.author];
   const url = `${SITE_URL}/compare/${slug}`;
+  const others = comparisons.filter((o) => o.slug !== slug);
 
   // Article, FAQ and breadcrumb structured data for search engines and AI assistants.
   const jsonLd = [
@@ -81,8 +82,7 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE_URL}/compare` },
-        { '@type': 'ListItem', position: 3, name: `${a.name} vs ${b.name}`, item: url },
+        { '@type': 'ListItem', position: 2, name: comparisonLabel(c), item: url },
       ],
     },
   ];
@@ -104,12 +104,6 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
           />
 
           <div className="container-page flex flex-col items-center gap-6 pt-10 text-center md:pt-14">
-            <Link
-              href="/compare"
-              className="inline-flex items-center gap-2 self-start text-sm font-medium text-inverse-text-muted hover:text-inverse-text"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All comparisons
-            </Link>
             <span className="eyebrow text-accent">{c.category}</span>
             <h1 className="display-l max-w-[52rem]">
               {a.name} <span className="text-inverse-text-muted">vs</span> {b.name}
@@ -117,6 +111,12 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
             <p className="lead max-w-[40rem] text-inverse-text-muted max-md:text-[1.0625rem] max-md:leading-relaxed">
               {c.summary}
             </p>
+            {c.cta && (
+              <div className="flex flex-col items-center gap-2">
+                <SignupLink cta={c.cta} tool={c.cta.tool === 'a' ? a.name : b.name} />
+                <span className="text-xs text-inverse-text-muted">{c.cta.pitch}</span>
+              </div>
+            )}
           </div>
 
           <div className="container-page relative mt-12 grid gap-3 pb-12 md:mt-16 md:grid-cols-2 md:gap-0 md:pb-16">
@@ -376,6 +376,32 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
             </p>
           </div>
 
+          {c.cta && (
+            <div
+              data-reveal
+              className="relative isolate flex flex-col items-start gap-5 overflow-hidden rounded-xl bg-brand p-7 text-white md:flex-row md:items-center md:justify-between md:p-10"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_120%_at_100%_0%,rgba(94,234,212,0.45),transparent_70%)]"
+              />
+              <div className="flex items-center gap-4">
+                <ToolBadge logo={(c.cta.tool === 'a' ? a : b).logo} side={c.cta.tool} />
+                <div className="flex flex-col gap-1">
+                  <span className="heading-3">Ready to try {(c.cta.tool === 'a' ? a : b).name}?</span>
+                  <p className="text-white/80">{c.cta.pitch}</p>
+                </div>
+              </div>
+              <SignupLink cta={c.cta} tool={(c.cta.tool === 'a' ? a : b).name} className="shrink-0" />
+            </div>
+          )}
+          {c.cta?.affiliate && (
+            <p className="-mt-3 text-xs text-text-muted">
+              Disclosure: some links on this page are affiliate links. If you sign up through them, Veleads may earn a
+              commission at no extra cost to you. It doesn’t change the facts above, which come from each tool’s own pricing page.
+            </p>
+          )}
+
           <div
             data-reveal
             className="flex flex-col items-start gap-4 rounded-xl bg-inverse-bg p-7 text-inverse-text md:flex-row md:items-center md:justify-between md:p-10"
@@ -389,21 +415,61 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
             <BookDemoButton variant="light" className="shrink-0" />
           </div>
 
-          <Link
-            href="/compare"
-            className="group flex items-center justify-between gap-4 rounded-xl border border-border p-5 transition-colors hover:bg-bg"
-          >
-            <span className="flex flex-col gap-1">
-              <span className="text-sm text-text-muted">Weighing up other tools?</span>
-              <span className="font-semibold text-text">See all comparisons</span>
-            </span>
-            <ArrowUpRight
-              className="h-5 w-5 shrink-0 text-brand-text transition-transform duration-300 ease-out-soft group-hover:rotate-45"
-              aria-hidden="true"
-            />
-          </Link>
+          {others.length > 0 && (
+            <nav aria-labelledby="more-title" data-reveal className="flex flex-col gap-3">
+              <span id="more-title" className="text-sm font-semibold text-text">
+                More tool comparisons
+              </span>
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {others.map((o) => (
+                  <li key={o.slug}>
+                    <Link
+                      href={`/compare/${o.slug}`}
+                      className="group flex h-full items-center justify-between gap-4 rounded-xl border border-border p-5 transition-colors hover:bg-bg"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="flex -space-x-2">
+                          <ToolBadge logo={o.a.logo} side="a" size="sm" />
+                          <ToolBadge logo={o.b.logo} side="b" size="sm" />
+                        </span>
+                        <span className="font-semibold text-text">{comparisonLabel(o)}</span>
+                      </span>
+                      <ArrowUpRight
+                        className="h-5 w-5 shrink-0 text-brand-text transition-transform duration-300 ease-out-soft group-hover:rotate-45"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </section>
     </PageShell>
+  );
+}
+
+/** Sign-up button for one of the tools. Affiliate links are marked sponsored so search engines don’t count them. */
+function SignupLink({
+  cta,
+  tool,
+  className = '',
+}: {
+  cta: SignupCta;
+  tool: string;
+  className?: string;
+}) {
+  return (
+    <a
+      href={cta.href}
+      target="_blank"
+      rel={cta.affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+      data-cta={`signup-${tool.toLowerCase()}`}
+      className={`group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-text transition-colors hover:bg-white/90 ${className}`}
+    >
+      {cta.label}
+      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+    </a>
   );
 }

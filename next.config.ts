@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { COMPARE_REDIRECTS, comparisons } from "./lib/compare";
 
 const nextConfig: NextConfig = {
   // Dev only: let phones on the local network load the dev server's scripts.
@@ -8,7 +9,17 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.100.130"],
   // The 90-Day Pipeline Sprint became Guaranteed Meetings; keep old links and rankings working.
   async redirects() {
-    return [{ source: "/pipeline-sprint", destination: "/guaranteed-meetings", permanent: true }];
+    return [
+      { source: "/pipeline-sprint", destination: "/guaranteed-meetings", permanent: true },
+      // There is no comparison index; /compare opens the first comparison. Temporary, so an index can come back.
+      { source: "/compare", destination: `/compare/${comparisons[0].slug}`, permanent: false },
+      // Renamed comparisons keep their old links and rankings.
+      ...Object.entries(COMPARE_REDIRECTS).map(([from, to]) => ({
+        source: `/compare/${from}`,
+        destination: `/compare/${to}`,
+        permanent: true,
+      })),
+    ];
   },
 };
 
