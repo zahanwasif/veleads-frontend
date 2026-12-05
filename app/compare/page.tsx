@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookDemoButton } from '@/components/BookDemoButton';
 import { PageShell } from '@/components/PageShell';
-import { ToolBadge } from '@/components/compare/ToolBadge';
+import { ToolLogo } from '@/components/compare/ToolLogo';
 import { formatDate, listComparisons } from '@/lib/compare';
 
 const title = 'Sales tool comparisons | Veleads';
@@ -53,12 +53,9 @@ export default function CompareIndexPage() {
                     <span className="font-display text-sm font-semibold text-inverse-text-muted">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="flex items-center gap-4">
-                      <ToolBadge monogram={c.a.monogram} side="a" />
-                      <span className="flex flex-col">
-                        <span className="heading-3">{c.a.name}</span>
-                        <span className="text-sm text-inverse-text-muted">from {c.a.fromPrice}/mo</span>
-                      </span>
+                    <span className="flex flex-col items-start gap-2">
+                      <ToolLogo logo={c.a.logo} className="h-8 w-auto md:h-9" />
+                      <span className="text-sm text-inverse-text-muted">from {c.a.fromPrice}/mo</span>
                     </span>
                     <span
                       aria-hidden="true"
@@ -67,12 +64,9 @@ export default function CompareIndexPage() {
                       vs
                     </span>
                     <span className="sr-only">versus</span>
-                    <span className="flex items-center gap-4 md:flex-row-reverse md:text-right">
-                      <ToolBadge monogram={c.b.monogram} side="b" />
-                      <span className="flex flex-col">
-                        <span className="heading-3">{c.b.name}</span>
-                        <span className="text-sm text-inverse-text-muted">from {c.b.fromPrice}/mo</span>
-                      </span>
+                    <span className="flex flex-col items-start gap-2 md:items-end md:text-right">
+                      <ToolLogo logo={c.b.logo} className="h-8 w-auto md:h-9" />
+                      <span className="text-sm text-inverse-text-muted">from {c.b.fromPrice}/mo</span>
                     </span>
                     <span className="flex flex-col gap-1 text-sm md:text-right">
                       <span className="font-medium text-inverse-text">{c.category}</span>

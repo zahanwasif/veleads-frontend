@@ -1,27 +1,31 @@
-// Monogram badge for a compared tool. Side A is iris, side B is mint, everywhere on the compare pages.
+import { logos, type LogoId } from './logos';
+
+// The tool's official icon on a white tile. A thin ring in the side's colour (iris for A, mint for B)
+// ties it to the colours used for that tool across the compare pages.
 export function ToolBadge({
-  monogram,
+  logo,
   side,
   size = 'md',
   className = '',
 }: {
-  monogram: string;
+  logo: LogoId;
   side: 'a' | 'b';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
   const sizes = {
-    sm: 'h-8 w-8 rounded-lg text-sm',
-    md: 'h-11 w-11 rounded-xl text-lg',
-    lg: 'h-16 w-16 rounded-2xl text-2xl md:h-20 md:w-20 md:text-3xl',
+    sm: 'h-8 w-8 rounded-lg p-1.5',
+    md: 'h-11 w-11 rounded-xl p-2',
+    lg: 'h-16 w-16 rounded-2xl p-3 md:h-20 md:w-20 md:p-3.5',
   };
-  const tone = side === 'a' ? 'bg-brand text-on-brand' : 'bg-accent text-on-accent';
+  const ring = side === 'a' ? 'ring-brand/40' : 'ring-accent/60';
+  const { Mark } = logos[logo];
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center font-display font-semibold ${sizes[size]} ${tone} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-surface text-text ring-2 ${ring} ${sizes[size]} ${className}`}
     >
-      {monogram}
+      <Mark className="h-full w-full" />
     </span>
   );
 }

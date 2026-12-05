@@ -7,6 +7,7 @@ import { BookDemoButton } from '@/components/BookDemoButton';
 import { PageShell } from '@/components/PageShell';
 import { Scoreboard } from '@/components/compare/Scoreboard';
 import { ToolBadge } from '@/components/compare/ToolBadge';
+import { ToolLogo } from '@/components/compare/ToolLogo';
 import { authors } from '@/lib/authors';
 import { comparisons, formatDate, getComparison } from '@/lib/compare';
 import { SITE_URL } from '@/lib/site-url';
@@ -129,9 +130,8 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
                   side === 'a' ? 'md:mr-10 md:items-start md:text-left' : 'md:ml-10 md:items-end md:text-right'
                 }`}
               >
-                <ToolBadge monogram={tool.monogram} side={side} size="lg" />
-                <div className="flex flex-col gap-1">
-                  <span className="heading-1">{tool.name}</span>
+                <div className={`flex flex-col items-start gap-3 ${side === 'b' ? 'md:items-end' : ''}`}>
+                  <ToolLogo logo={tool.logo} className="h-11 w-auto md:h-14" />
                   <span className="text-inverse-text-muted">{tool.tagline}</span>
                 </div>
                 <div className="flex flex-col gap-1">
@@ -174,7 +174,7 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
                 className={`flex flex-col gap-5 rounded-xl p-6 md:p-8 ${side === 'a' ? 'bg-brand-subtle' : 'bg-accent-subtle'}`}
               >
                 <div className="flex items-center gap-3">
-                  <ToolBadge monogram={tool.monogram} side={side} />
+                  <ToolBadge logo={tool.logo} side={side} />
                   <h3 className="heading-3">Pick {tool.name} if…</h3>
                 </div>
                 <ul className="flex flex-col gap-3">
@@ -227,7 +227,7 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
             ].map(({ tool, side, plans, model }) => (
               <div key={side} data-reveal className="flex flex-col gap-5 rounded-xl border border-border p-6 md:p-8">
                 <div className="flex items-center gap-3">
-                  <ToolBadge monogram={tool.monogram} side={side} size="sm" />
+                  <ToolBadge logo={tool.logo} side={side} size="sm" />
                   <h3 className="heading-4">{tool.name}</h3>
                 </div>
                 <ol className="flex flex-col">
@@ -279,7 +279,7 @@ export default async function ComparePage({ params }: PageProps<'/compare/[slug]
                   ].map(({ tool, side }) => (
                     <th key={side} scope="col" className="px-5 py-4">
                       <span className="inline-flex items-center gap-2.5 font-semibold">
-                        <ToolBadge monogram={tool.monogram} side={side} size="sm" /> {tool.name}
+                        <ToolBadge logo={tool.logo} side={side} size="sm" /> {tool.name}
                       </span>
                     </th>
                   ))}

@@ -37,7 +37,7 @@ export function Scoreboard({ a, b, rounds }: { a: Tool; b: Tool; rounds: Round[]
       <div data-reveal className="rounded-xl bg-inverse-bg p-6 text-inverse-text md:p-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <ToolBadge monogram={a.monogram} side="a" />
+            <ToolBadge logo={a.logo} side="a" />
             <div className="flex flex-col">
               <span className="font-semibold">{a.name}</span>
               <span className="text-sm text-inverse-text-muted">
@@ -46,7 +46,7 @@ export function Scoreboard({ a, b, rounds }: { a: Tool; b: Tool; rounds: Round[]
             </div>
           </div>
           <div className="flex flex-row-reverse items-center gap-3 text-right">
-            <ToolBadge monogram={b.monogram} side="b" />
+            <ToolBadge logo={b.logo} side="b" />
             <div className="flex flex-col">
               <span className="font-semibold">{b.name}</span>
               <span className="text-sm text-inverse-text-muted">
@@ -97,11 +97,11 @@ export function Scoreboard({ a, b, rounds }: { a: Tool; b: Tool; rounds: Round[]
       {/* Rounds. On desktop a header names each column; on mobile each answer carries its badge. */}
       <div aria-hidden="true" className="hidden grid-cols-[minmax(0,1fr)_13rem_minmax(0,1fr)] gap-6 px-6 md:grid">
         <span className="flex items-center gap-2 px-3 text-sm font-semibold">
-          <ToolBadge monogram={a.monogram} side="a" size="sm" /> {a.name}
+          <ToolBadge logo={a.logo} side="a" size="sm" /> {a.name}
         </span>
         <span />
         <span className="flex items-center gap-2 px-3 text-sm font-semibold">
-          <ToolBadge monogram={b.monogram} side="b" size="sm" /> {b.name}
+          <ToolBadge logo={b.logo} side="b" size="sm" /> {b.name}
         </span>
       </div>
       <ol className="flex flex-col gap-3">
@@ -118,7 +118,7 @@ export function Scoreboard({ a, b, rounds }: { a: Tool; b: Tool; rounds: Round[]
               }`}
             >
               <div className={`order-2 flex gap-3 rounded-lg p-3 md:order-1 ${aWins ? 'bg-brand-subtle' : ''}`}>
-                <ToolBadge monogram={a.monogram} side="a" size="sm" className="md:hidden" />
+                <ToolBadge logo={a.logo} side="a" size="sm" className="md:hidden" />
                 <p className="text-[0.9375rem] leading-relaxed text-text-secondary">
                   <span className="sr-only">{a.name}: </span>
                   {r.a}
@@ -152,7 +152,7 @@ export function Scoreboard({ a, b, rounds }: { a: Tool; b: Tool; rounds: Round[]
               </div>
 
               <div className={`order-3 flex gap-3 rounded-lg p-3 ${bWins ? 'bg-accent-subtle' : ''}`}>
-                <ToolBadge monogram={b.monogram} side="b" size="sm" className="md:hidden" />
+                <ToolBadge logo={b.logo} side="b" size="sm" className="md:hidden" />
                 <p className="text-[0.9375rem] leading-relaxed text-text-secondary">
                   <span className="sr-only">{b.name}: </span>
                   {r.b}

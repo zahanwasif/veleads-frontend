@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { logos } from '@/components/compare/logos';
 import { comparisons, getComparison } from '@/lib/compare';
 
 // Social share card for each comparison: the two tools facing off.
@@ -13,27 +14,9 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getComparison(slug);
-  const a = c?.a.name ?? '';
-  const b = c?.b.name ?? '';
-
-  const badge = (letter: string, bg: string, fg: string) => (
-    <div
-      style={{
-        width: 150,
-        height: 150,
-        borderRadius: 36,
-        background: bg,
-        color: fg,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: 84,
-        fontWeight: 700,
-      }}
-    >
-      {letter}
-    </div>
-  );
+  // Official logos in white on a dark card, 1:1 with the page hero.
+  const LogoA = c ? logos[c.a.logo].Logo : null;
+  const LogoB = c ? logos[c.b.logo].Logo : null;
 
   return new ImageResponse(
     (
@@ -65,9 +48,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-            {badge(c?.a.monogram ?? '', '#5B5BF6', '#FFFFFF')}
-            <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>{a}</div>
+          <div style={{ display: 'flex', width: 420, justifyContent: 'center', color: '#FFFFFF' }}>
+            {LogoA && <LogoA width={380} height={120} fill="#FFFFFF" />}
           </div>
           <div
             style={{
@@ -85,9 +67,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           >
             vs
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-            <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>{b}</div>
-            {badge(c?.b.monogram ?? '', '#5EEAD4', '#101233')}
+          <div style={{ display: 'flex', width: 420, justifyContent: 'center', color: '#FFFFFF' }}>
+            {LogoB && <LogoB width={380} height={83} fill="#FFFFFF" />}
           </div>
         </div>
 

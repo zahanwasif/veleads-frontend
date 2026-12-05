@@ -1,3 +1,4 @@
+import type { LogoId } from '@/components/compare/logos';
 import type { AuthorId } from './authors';
 
 // Head-to-head tool comparisons shown at /compare and /compare/<slug>.
@@ -7,8 +8,8 @@ import type { AuthorId } from './authors';
 
 export type Tool = {
   name: string;
-  /** One or two letters for the badge. We don't use the tools' own logos. */
-  monogram: string;
+  /** Which official logo to show, from components/compare/logos.tsx. */
+  logo: LogoId;
   /** What the tool is, in a few words. */
   tagline: string;
   url: string;
@@ -63,7 +64,7 @@ export type Comparison = {
 
 const clay: Tool = {
   name: 'Clay',
-  monogram: 'C',
+  logo: 'clay',
   tagline: 'Data enrichment and GTM workflow platform',
   url: 'https://www.clay.com',
   fromPrice: '$167',
@@ -72,7 +73,7 @@ const clay: Tool = {
 
 const loopster: Tool = {
   name: 'Loopster',
-  monogram: 'L',
+  logo: 'loopster',
   tagline: 'GTM orchestration with contact data included',
   url: 'https://loopster.ai',
   fromPrice: '$179',
