@@ -78,6 +78,12 @@ export default function RootLayout({
         )}
         {children}
         {loadTracking && HUBSPOT_PORTAL_ID && (
+          // Turns off HubSpot's cookie banner. Must run before the tracking script below loads.
+          <Script id="hs-disable-cookie-banner" strategy="beforeInteractive">
+            {`window.disableHubSpotCookieBanner = true;`}
+          </Script>
+        )}
+        {loadTracking && HUBSPOT_PORTAL_ID && (
           <Script
             id="hs-script-loader"
             src={`https://js.hs-scripts.com/${HUBSPOT_PORTAL_ID}.js`}

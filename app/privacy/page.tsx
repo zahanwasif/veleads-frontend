@@ -13,7 +13,7 @@ const COMPANY = {
   country: 'the United States',
   email: 'privacy@veleads.io',
 };
-const LAST_UPDATED = '6 November 2026';
+const LAST_UPDATED = '5 December 2026';
 /** How long we keep leads who never became clients. Confirm before publishing. */
 const LEAD_RETENTION = '24 months after our last contact with you';
 
@@ -110,8 +110,8 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           from us. This is our legitimate interest in growing our business. You can tell us to stop at any time.
         </li>
         <li>
-          <strong>To understand and improve the website</strong> through analytics. We only do this with your
-          consent, given through the cookie banner.
+          <strong>To understand and improve the website</strong> through analytics. This is our legitimate
+          interest in running a useful website.
         </li>
         <li>
           <strong>To keep the site secure</strong> and prevent abuse, such as limiting how often a form can be
@@ -137,11 +137,10 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
             <strong>Vercel</strong> hosts the website.
           </li>
           <li>
-            <strong>HubSpot</strong> is our CRM. It stores form submissions, tracks website visits (with your
-            consent) and runs our cookie banner.
+            <strong>HubSpot</strong> is our CRM. It stores form submissions, tracks website visits.
           </li>
           <li>
-            <strong>Google Tag Manager</strong> loads analytics tags on the site, with your consent.
+            <strong>Google Tag Manager</strong> loads analytics tags on the site.
           </li>
           <li>
             <strong>n8n</strong> runs the automation that prepares and emails your report.
@@ -180,22 +179,12 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     title: 'Cookies',
     body: (
       <>
-        <p>We use cookies and similar technologies for two things:</p>
-        <ul>
-          <li>
-            <strong>Remembering your cookie choice:</strong> a cookie set by HubSpot&rsquo;s banner, so we
-            don&rsquo;t ask you again.
-          </li>
-          <li>
-            <strong>Analytics and tracking:</strong> HubSpot cookies (such as <code>hubspotutk</code>) that link
-            your visits to a form you submit, and cookies set by the analytics tags in Google Tag Manager. These are
-            only used if you accept them.
-          </li>
-        </ul>
         <p>
-          You can change your choice at any time with the &ldquo;Cookie settings&rdquo; link in the footer, or clear
-          cookies in your browser.
+          We use cookies and similar technologies for analytics and tracking: HubSpot cookies (such as{' '}
+          <code>hubspotutk</code>) that link your visits to a form you submit, and cookies set by the analytics tags
+          in Google Tag Manager.
         </p>
+        <p>You can block or clear cookies at any time in your browser settings.</p>
       </>
     ),
   },
@@ -230,7 +219,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           <li>delete it</li>
           <li>stop or limit how we use it, including for follow-ups</li>
           <li>send it to you or another company in a common format</li>
-          <li>withdraw your consent to cookies or analytics at any time</li>
+          <li>object to analytics and tracking at any time</li>
         </ul>
         <p>
           Email <strong>{COMPANY.email}</strong>{' '}and we&rsquo;ll reply within one month. If you&rsquo;re not happy

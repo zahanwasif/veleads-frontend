@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { MEETINGS_PER_CYCLE } from '@/lib/guarantee';
 import { services } from '@/lib/services';
 import { BookDemoButton } from './BookDemoButton';
-import { CookieSettingsButton } from './CookieSettingsButton';
 import { LogoMark } from './Logo';
 
 const pieces = services.map((s) => ({ title: s.title, desc: s.short, href: `/services/${s.slug}` }));
@@ -108,7 +107,6 @@ export function Footer() {
             <Link href="/privacy" className="underline-offset-4 hover:underline">
               Privacy
             </Link>
-            <CookieSettingsButton />
           </span>
           <span>Agents do the heavy lifting. People make it good.</span>
         </div>
