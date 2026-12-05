@@ -21,10 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}${OFFER_PATH}`, lastModified: PAGE_UPDATED.guaranteedMeetings },
     ...services.map((s) => ({ url: `${SITE_URL}/services/${s.slug}`, lastModified: s.updated })),
     { url: `${SITE_URL}/privacy`, lastModified: PAGE_UPDATED.privacy },
-    // Each index changes whenever one of its entries is added or updated.
+    // The index changes whenever a playbook is added or updated.
     { url: `${SITE_URL}/playbooks`, lastModified: playbookDates.sort().at(-1) },
     ...playbooks.map((p) => ({ url: `${SITE_URL}/playbooks/${p.slug}`, lastModified: p.updated ?? p.published })),
-    { url: `${SITE_URL}/compare`, lastModified: comparisons[0]?.updated },
+    // There is no /compare index page; /compare redirects to a comparison.
     ...comparisons.map((c) => ({ url: `${SITE_URL}/compare/${c.slug}`, lastModified: c.updated })),
   ];
 }

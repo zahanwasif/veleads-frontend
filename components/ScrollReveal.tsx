@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Fades up every [data-reveal] element as it enters the viewport.
+// Gently fades up every [data-reveal] element as it enters the viewport.
 export function ScrollReveal() {
   useEffect(() => {
     // Fonts change line heights, so recompute scroll-driven positions once they land.
@@ -16,7 +16,7 @@ export function ScrollReveal() {
 
     const els = gsap.utils.toArray<HTMLElement>('[data-reveal]');
     const pending = els.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
-    gsap.set(pending, { y: 32, opacity: 0, filter: 'blur(6px)' });
+    gsap.set(pending, { y: 14, opacity: 0.15, filter: 'blur(2px)' });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,9 +34,9 @@ export function ScrollReveal() {
           y: 0,
           opacity: 1,
           filter: 'blur(0px)',
-          duration: 0.9,
+          duration: 0.55,
           ease: 'power3.out',
-          stagger: 0.08,
+          stagger: 0.05,
         });
         // Throttled animation frames must not leave content faded.
         window.setTimeout(() => tween.progress(1), 2000);
