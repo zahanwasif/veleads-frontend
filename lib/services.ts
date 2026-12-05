@@ -26,11 +26,14 @@ export type Service = {
   promise: { title: string; body: string };
   proof?: { value: string; label: string; note: string };
   faqs: { q: string; a: string }[];
+  /** When this page's content last changed (YYYY-MM-DD), used as the sitemap's lastmod. */
+  updated: string;
 };
 
 export const services: Service[] = [
   {
     slug: 'linkedin-content',
+    updated: '2026-11-06',
     title: 'LinkedIn Content',
     icon: PenLine,
     offer: 'profile-review',
@@ -71,6 +74,7 @@ export const services: Service[] = [
   },
   {
     slug: 'linkedin-outreach',
+    updated: '2026-11-06',
     title: 'LinkedIn Outreach',
     icon: Radar,
     offer: 'outreach-list',
@@ -116,6 +120,7 @@ export const services: Service[] = [
   },
   {
     slug: 'email-outbound',
+    updated: '2026-11-06',
     title: 'Email Outbound',
     icon: Mail,
     offer: 'deliverability-check',

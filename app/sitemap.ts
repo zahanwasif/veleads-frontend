@@ -1,45 +1,30 @@
 import type { MetadataRoute } from 'next';
 import { listComparisons } from '@/lib/compare';
+import { OFFER_PATH } from '@/lib/guarantee';
+import { PAGE_UPDATED } from '@/lib/page-updated';
 import { listPlaybooks } from '@/lib/playbooks';
 import { services } from '@/lib/services';
 import { SITE_URL } from '@/lib/site-url';
 
-// Every public page. Playbooks are added automatically from lib/playbooks.ts,
-// using their updated (or published) date so crawlers know when to revisit.
+// Every public page. lastmod is the date the page's content last changed, never the build time,
+// so search engines can trust it. Fixed pages take their dates from lib/page-updated.ts,
+// services from lib/services.ts, playbooks from their updated (or published) date, and
+// comparisons from the date their facts were last checked (lib/compare.ts).
+// priority and changefreq are left out because Google and Bing ignore them.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const playbooks = await listPlaybooks();
+  const playbookDates = playbooks.map((p) => p.updated ?? p.published);
   const comparisons = listComparisons();
-  const latestPlaybook = playbooks.map((p) => p.updated ?? p.published).sort().at(-1);
-  const buildTime = new Date();
 
   return [
-    { url: SITE_URL, lastModified: buildTime, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/guaranteed-meetings`, lastModified: buildTime, changeFrequency: 'monthly', priority: 0.9 },
-    ...services.map((s) => ({
-      url: `${SITE_URL}/services/${s.slug}`,
-      lastModified: buildTime,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    { url: `${SITE_URL}/privacy`, lastModified: buildTime, changeFrequency: 'yearly', priority: 0.2 },
-    {
-      url: `${SITE_URL}/playbooks`,
-      lastModified: latestPlaybook ? new Date(latestPlaybook) : buildTime,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    ...playbooks.map((p) => ({
-      url: `${SITE_URL}/playbooks/${p.slug}`,
-      lastModified: new Date(p.updated ?? p.published),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
-    // Comparisons use the date their facts were last checked. There is no /compare index page.
-    ...comparisons.map((c) => ({
-      url: `${SITE_URL}/compare/${c.slug}`,
-      lastModified: new Date(c.updated),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
+    { url: SITE_URL, lastModified: PAGE_UPDATED.home },
+    { url: `${SITE_URL}${OFFER_PATH}`, lastModified: PAGE_UPDATED.guaranteedMeetings },
+    ...services.map((s) => ({ url: `${SITE_URL}/services/${s.slug}`, lastModified: s.updated })),
+    { url: `${SITE_URL}/privacy`, lastModified: PAGE_UPDATED.privacy },
+    // The index changes whenever a playbook is added or updated.
+    { url: `${SITE_URL}/playbooks`, lastModified: playbookDates.sort().at(-1) },
+    ...playbooks.map((p) => ({ url: `${SITE_URL}/playbooks/${p.slug}`, lastModified: p.updated ?? p.published })),
+    // There is no /compare index page; /compare redirects to a comparison.
+    ...comparisons.map((c) => ({ url: `${SITE_URL}/compare/${c.slug}`, lastModified: c.updated })),
   ];
 }
