@@ -83,8 +83,8 @@ const clay: Tool = {
   logo: 'clay',
   tagline: 'Data enrichment and GTM workflow platform',
   url: 'https://www.clay.com',
-  fromPrice: '$167',
-  fromNote: 'a month on Launch, billed yearly ($185 monthly)',
+  fromPrice: '$185',
+  fromNote: 'a month on Launch, or $167 a month billed yearly',
 };
 
 const loopster: Tool = {
@@ -128,8 +128,8 @@ const prospeo: Tool = {
   logo: 'prospeo',
   tagline: 'Email and mobile finder with a B2B database',
   url: 'https://prospeo.io',
-  fromPrice: '$37',
-  fromNote: 'a user a month on Starter, billed yearly ($49 monthly)',
+  fromPrice: '$49',
+  fromNote: 'a user a month on Starter, or $37 a month billed yearly',
 };
 
 const SRC = {
@@ -143,8 +143,8 @@ const SRC = {
 
 const clayPlans: Plan[] = [
   { name: 'Free', price: '$0', note: '500 actions and 100 data credits a month' },
-  { name: 'Launch', price: '$167/mo', note: 'Billed yearly, $185 monthly. 15K actions, 2.5K data credits a month' },
-  { name: 'Growth', price: '$446/mo', note: 'Billed yearly, $495 monthly. 40K actions, 6K data credits a month' },
+  { name: 'Launch', price: '$185/mo', note: '$167/mo billed yearly. 15K actions, 2.5K data credits a month' },
+  { name: 'Growth', price: '$495/mo', note: '$446/mo billed yearly. 40K actions, 6K data credits a month' },
   { name: 'Enterprise', price: 'Custom', note: 'SSO, SCIM, RBAC, dedicated strategist' },
 ];
 const clayModel =
@@ -194,7 +194,7 @@ export const comparisons: Comparison[] = [
         chip: 'Predictable bill',
         lean: -2,
         a: 'One flat monthly price: $179, $449 or $1,299. No seat or row charges. Premium vendor lookups and AI come out of a wallet in real dollars that never expires.',
-        b: 'Two meters: data credits for the data you buy, and actions for platform usage. Launch starts at $167 a month billed yearly, Growth at $446. Extra credits cost 30% more.',
+        b: 'Two meters: data credits for the data you buy, and actions for platform usage. Launch is $185 a month ($167 billed yearly), Growth $495 ($446 billed yearly). Extra credits cost 30% more.',
         verdict: 'Loopster’s bill stays the same as you grow. Clay’s goes up with every row.',
       },
       {
@@ -292,7 +292,7 @@ export const comparisons: Comparison[] = [
     },
     specs: [
       { label: 'Pricing model', a: 'Flat monthly fee + wallet', b: 'Data credits + actions' },
-      { label: 'Cheapest paid plan', a: '$179/mo', b: '$167/mo yearly, $185 monthly' },
+      { label: 'Cheapest paid plan', a: '$179/mo', b: '$185/mo, or $167/mo billed yearly' },
       { label: 'Own contact database', a: '750M+ contacts, 75M+ companies', b: 'No, buys from providers' },
       { label: 'Email enrichment', a: 'Free and unlimited (fair use)', b: 'Uses data credits' },
       { label: 'Phone enrichment', a: 'Free from Scale, wallet on Launch', b: 'Paid plans, uses data credits' },
@@ -318,7 +318,7 @@ export const comparisons: Comparison[] = [
       },
       {
         q: 'Which is cheaper, Loopster or Clay?',
-        a: 'The entry plans are close: $179 a month for Loopster Launch, $167 for Clay Launch billed yearly ($185 monthly). The gap opens with volume. Loopster’s price stays flat and its own contact data is free, while Clay charges data credits for the emails and phones you buy and actions for each row.',
+        a: 'The entry plans are close: $179 a month for Loopster Launch, $185 for Clay Launch ($167 a month billed yearly). The gap opens with volume. Loopster’s price stays flat and its own contact data is free, while Clay charges data credits for the emails and phones you buy and actions for each row.',
       },
       {
         q: 'Is Loopster’s data really unlimited?',
@@ -377,7 +377,7 @@ export const comparisons: Comparison[] = [
         title: 'How you pay',
         chip: 'Predictable bill',
         lean: 1,
-        a: 'Data credits for the data you buy, plus actions for platform usage. Launch is $167 a month billed yearly, Growth $446.',
+        a: 'Data credits for the data you buy, plus actions for platform usage. Launch is $185 a month ($167 billed yearly), Growth $495 ($446 billed yearly).',
         b: 'Credits only, charged on the outputs you get back, with no action credits. Build starts at $99 a month, 15% less billed yearly.',
         verdict: 'Freckle is cheaper to start and has one meter instead of two.',
       },
@@ -413,7 +413,7 @@ export const comparisons: Comparison[] = [
         title: 'CRM and API',
         chip: 'Integrations',
         lean: 1,
-        a: 'CRM sync, HTTP API calls and webhooks start on Growth ($446/mo yearly).',
+        a: 'CRM sync, HTTP API calls and webhooks start on Growth ($495/mo, or $446/mo billed yearly).',
         b: 'HTTP API and CRM integrations from Build ($99/mo).',
         verdict: 'Freckle gets you CRM and API for less.',
       },
@@ -467,7 +467,7 @@ export const comparisons: Comparison[] = [
     },
     specs: [
       { label: 'Pricing model', a: 'Data credits + actions', b: 'Credits on outputs only' },
-      { label: 'Cheapest paid plan', a: '$167/mo yearly, $185 monthly', b: 'From $99/mo' },
+      { label: 'Cheapest paid plan', a: '$185/mo, or $167/mo billed yearly', b: 'From $99/mo' },
       { label: 'Data providers', a: '150+', b: '40+' },
       { label: 'Bring your own keys', a: 'Every plan', b: 'Build and up' },
       { label: 'CRM sync', a: 'Growth and up', b: 'Build and up' },
@@ -485,7 +485,7 @@ export const comparisons: Comparison[] = [
     faqs: [
       {
         q: 'Is Freckle cheaper than Clay?',
-        a: 'To start, yes. Freckle’s Build plan begins at $99 a month and charges only for the outputs you get back. Clay Launch is $167 a month billed yearly and meters both data credits and actions.',
+        a: 'To start, yes. Freckle’s Build plan begins at $99 a month and charges only for the outputs you get back. Clay Launch is $185 a month ($167 billed yearly) and meters both data credits and actions.',
       },
       {
         q: 'Does Freckle have more data providers than Clay?',
@@ -688,7 +688,7 @@ export const comparisons: Comparison[] = [
         title: 'Entry price',
         chip: 'Low cost',
         lean: -1,
-        a: 'Starter is $37 per user a month billed yearly ($49 monthly), with 24K credits a year.',
+        a: 'Starter is $49 per user a month ($37 billed yearly), with 24K credits a year.',
         b: 'Basic is $49 per seat a month billed yearly, with 30K credits a year.',
         verdict: 'Prospeo is cheaper to start; Apollo gives a few more credits.',
       },
@@ -759,16 +759,16 @@ export const comparisons: Comparison[] = [
     pricing: {
       a: [
         { name: 'Free', price: '$0', note: '100 credits a month' },
-        { name: 'Starter', price: '$37/user', note: 'A month billed yearly, $49 monthly. 24K credits a year' },
-        { name: 'Growth', price: '$74/user', note: 'A month billed yearly, $99 monthly. 60K credits, HubSpot and Salesforce' },
-        { name: 'Pro', price: '$187/user', note: 'A month billed yearly, $249 monthly. 180K credits a year' },
+        { name: 'Starter', price: '$49/user', note: '$37 a month billed yearly. 24K credits a year' },
+        { name: 'Growth', price: '$99/user', note: '$74 a month billed yearly. 60K credits, HubSpot and Salesforce' },
+        { name: 'Pro', price: '$249/user', note: '$187 a month billed yearly. 180K credits a year' },
       ],
       b: apolloPlans,
       aModel: 'An email costs 1 credit, only when found; a mobile costs 10. Credits don’t roll over; extra credits are $10 per 1,000.',
       bModel: apolloModel,
     },
     specs: [
-      { label: 'Cheapest paid plan', a: '$37/user/mo yearly', b: '$49/seat/mo yearly' },
+      { label: 'Cheapest paid plan', a: '$49/user/mo, or $37 billed yearly', b: '$49/seat/mo billed yearly' },
       { label: 'Email cost', a: '1 credit, only when found', b: '1 credit' },
       { label: 'Mobile cost', a: '10 credits', b: '8 credits' },
       { label: 'Data refresh', a: 'Weekly', b: 'Not stated on pricing page' },
