@@ -13,7 +13,7 @@ const COMPANY = {
   country: 'the United States',
   email: 'privacy@veleads.io',
 };
-const LAST_UPDATED = '5 December 2026';
+const LAST_UPDATED = '9 December 2026';
 /** How long we keep leads who never became clients. Confirm before publishing. */
 const LEAD_RETENTION = '24 months after our last contact with you';
 
@@ -57,7 +57,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
             work email and role, plus your average deal size and when you want to start if you choose to share them.
           </li>
           <li>
-            <strong>Booking a call:</strong> the details you enter in Calendly, such as your name, email and answers
+            <strong>Booking a call:</strong> the details you enter in Cal.com, such as your name, email and answers
             to any booking questions.
           </li>
           <li>
@@ -146,7 +146,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
             <strong>n8n</strong> runs the automation that prepares and emails your report.
           </li>
           <li>
-            <strong>Calendly</strong> handles call bookings.
+            <strong>Cal.com</strong> handles call bookings.
           </li>
           <li>
             <strong>AI providers</strong> help prepare reports and draft messages.
