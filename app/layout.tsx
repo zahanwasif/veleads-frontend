@@ -3,14 +3,17 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { MEETINGS_PER_CYCLE } from "@/lib/guarantee";
 import { SITE_URL } from "@/lib/site-url";
-import { Stack_Sans_Headline } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const stackSans = Stack_Sans_Headline({
+// Stack Sans Headline, self-hosted (the Google Fonts latin subset, variable 400-600) so builds never fetch it.
+// Fetching it through next/font/google broke the Vercel production build when the download or the build cache failed.
+const stackSans = localFont({
+  src: "./fonts/StackSansHeadline-latin.woff2",
   variable: "--font-stack-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  // Next has no metrics for this font, so it can't build a size-adjusted fallback; use plain system fonts instead.
+  weight: "400 600",
+  display: "swap",
+  // No metrics are known for this font, so a size-adjusted fallback can't be built; use plain system fonts instead.
   adjustFontFallback: false,
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
